@@ -5,13 +5,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173/")
 public class ChallengeController {
     ChallengeService challengeService;
     private Long id = 1L;
-
     public ChallengeController(ChallengeService challengeService) {
         this.challengeService = challengeService;
     }
@@ -19,11 +20,7 @@ public class ChallengeController {
     @GetMapping("/challenges")
     public ResponseEntity<List<Challenge>> getAllChallenges() {
         List<Challenge> challengeList = challengeService.getAllChallenges();
-
-        if (challengeList == null || challengeList.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        }
-        return ResponseEntity.ok(challengeList);
+        return new ResponseEntity<>(challengeList, HttpStatus.OK);
     }
 
     @GetMapping("/challenges/{month}")
