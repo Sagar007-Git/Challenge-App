@@ -1,0 +1,97 @@
+/* App.css - Centered Layout Styles */
+
+/* Center everything in container */
+.container {
+    max-width: 1200px;
+}
+
+/* Card hover effect */
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Custom form styling */
+.needs-validation .form-control {
+    border-width: 2px;
+}
+
+.needs-validation .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Card styling */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .card-body {
+        padding: 1.25rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .btn-group .btn {
+        border-radius: 0.375rem !important;
+    }
+}
+
+/* Smooth animations */
+.row-cols-1 .col {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger animation for cards */
+.row-cols-1 .col:nth-child(1) { animation-delay: 0.1s; }
+.row-cols-1 .col:nth-child(2) { animation-delay: 0.2s; }
+.row-cols-1 .col:nth-child(3) { animation-delay: 0.3s; }
+.row-cols-1 .col:nth-child(4) { animation-delay: 0.4s; }
+.row-cols-1 .col:nth-child(5) { animation-delay: 0.5s; }
+
+/* Custom scrollbar */
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Spacing for empty state */
+.lead {
+    line-height: 1.6;
+}
+
+/* Badge improvements */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
